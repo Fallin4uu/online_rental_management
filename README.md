@@ -1,4 +1,4 @@
-Project Title: Online Rental Management System
+#Project Title: Online Rental Management System
 Introduction
 This project report shows the development of an Online Rental Management System, a web application designed to help the renting process for different items like properties, cars, bikes etc. The system enables owners to list their items and prospective renters to search, view and book rentals seamlessly. The platform is built using HTML, CSS, JavaScript, PHP, and SQL, hosted locally using XAMPP server.
 Objectives
