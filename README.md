@@ -30,11 +30,11 @@ Features
 Database Design
 The database is designed with the following primary tables:
 1.	login
-o	Columns: id, username, firstname, lastname, email, password, pasword2.
+	Columns: id, username, firstname, lastname, email, password, pasword2.
 2.	listings 
-o	Columns: id, username, title, description, img_url, price, time.
+	Columns: id, username, title, description, img_url, price, time.
 3.	Img_multiple
-o	Columns: id, username, img_url.
+	Columns: id, username, img_url.
 Implementation
 Frontend
 •	HTML: Used for structuring the web pages.
