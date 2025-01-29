@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="signup.css">
     <script src="regauth.js"></script>
-    <title>Login / Sign Up</title>
+    <title>Sign Up</title>
 </head>
 <body>
+    <header class="signuphead">
+        Welcome to Rental NUB! Register to find the best rental services for properties, vehicles and equipment. Hassle-free rentals at your fingertips.
+    </header>
     <form name="form2"  action="reg.php" onsubmit="return validation()" method="POST">
-    <div id="login-box">
-        <div class="left">
+    <div id="regbox">
+        <div class="signup">
           <h1>Sign up</h1>
           <input type="text" name="username" placeholder="Username" />
           <input type="text" name="firstname" placeholder="First Name" />
@@ -18,10 +21,16 @@
           <input type="text" name="email" placeholder="E-mail" />
           <input type="password" name="password" placeholder="Password" />
           <input type="password" name="password2" placeholder="Retype password" />
-          <button class="signup" href="dashboard.html">Sign Me Up</button></br></br>
-          <a class="singin" href="login2.html">Sign in Instead?</a>
+          <button class="signup" href="dashboard.php">Sign Me Up</button></br></br>
+          <a class="login" href="login.html">Login Instead?</a>
         </div>
     </div>
     </form>
+    <div class="or">OR</div>
+    <div class="social">
+        <button class="social-signin facebook">Sign in using Facebook</button>
+        <button class="social-signin twitter">Sign in using Twitter</button>
+        <button class="social-signin google">Sign in using Google+</button>
+      </div>
 </body>
 </html>

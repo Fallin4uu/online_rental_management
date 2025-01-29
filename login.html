@@ -5,33 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" type="text/css" href="login.css">
     <script src="passauth.js"></script>
-    <title>Login / Sign Up</title>
+    <title>Login</title>
 </head>
-  <div class="modal">
-    <div class="modal-container">
-      <div class="modal-left">
-        <h1 class="modal-title">Welcome!</h1>
-        <p class="modal-desc">Rent anything and everything.</p>
+  <div class="login">
+    <div class="loginbox">
+        <h1 class="logintitle">Welcome!</h1>
+        <p class="logindesc">Rent anything and everything.</p>
         <form name="form1" action="authentication.php" onsubmit="return validation()" method="POST">
-        <div class="input-block">
-          <label for="username_email" class="input-label">Username/Email</label>
+        <div class="input">
+          <label for="username_email" class="inputlbl">Username/Email</label>
           <input type="text" name="username_email" id="username_email" placeholder="Username/Email">
         </div>
-        <div class="input-block">
-          <label for="password" class="input-label">Password</label>
+        <div class="input">
+          <label for="password" class="inputlbl">Password</label>
           <input type="password" name="password" id="password" placeholder="Password">
         </div>
-        <div class="modal-buttons">
-          <button class="input-button">Login</button>
+        <div class="loginbtn">
+          <button class="inputbutton">Login</button>
         </div>
         </form>
-          <a href="forgotpass.html" class="">Forgot your password?</a>
-        <p class="sign-up">Don't have an account? <a href="login.html">Sign up now</a></p>
-      </div>
+          <a href="forgotpass.html" class="forgot">Forgot your password?</a>
+        <p class="signup">Don't have an account? <a href="signup.html">Sign up now</a></p>
+        <p class="signup">&#8592 Go back to <a href="home.html">homepage</a></p>
     </div>
       <div class="or">OR</div>
       
-      <div class="right">
+      <div class="social">
         <button class="social-signin facebook">Sign in using Facebook</button>
         <button class="social-signin twitter">Sign in using Twitter</button>
         <button class="social-signin google">Sign in using Google+</button>

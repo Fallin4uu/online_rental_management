@@ -7,7 +7,7 @@ include('connection.php');
 
 // Check if the user is logged in
 if (!isset($_SESSION["username"]) || !isset($_SESSION["email"])) {
-    header("Location: login2.html");
+    header("Location: login.html");
     exit;
 }
 

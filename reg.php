@@ -31,7 +31,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             echo "<h1><center>Account created successfully</center></h1>";
             echo"Thanks for signing up, $username! You can now log in using your email and password.";
             echo "You can will be redirected to the login page in 3 seconnds";
-            header("refresh:3; url=login2.html");
+            header("refresh:3; url=login.html");
 
         } else {
             echo"Error: ". $stmt->error;

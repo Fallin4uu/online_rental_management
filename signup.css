@@ -1,208 +1,129 @@
-@import url("https://fonts.googleapis.com/css?family=Nunito:400,600,700");
+/* General Reset */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  color: #333;
+}
 
-* {
+header.signuphead {
+  background-color: #4CAF50;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* Centering the Form */
+#regbox {
+  width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.signup h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #4CAF50;
+}
+
+.signup input {
+  width: calc(100% - 20px);
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  outline: none;
   box-sizing: border-box;
 }
 
-body {
-  font-family: "Nunito", sans-serif;
-  color: rgba(#000, 0.7);
+.signup input:focus {
+  border-color: #4CAF50;
+  box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
 }
 
-.modal {
-  position: relative;
-  left: 0;
+.signup button.signup {
   width: 100%;
-  height: auto;
-  background: rgba(#333, 0.5);
+  padding: 10px;
+  margin-top: 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.signup button.signup:hover {
+  background-color: #45a049;
+}
+
+.signup a.login {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: #4CAF50;
+  text-decoration: none;
+}
+
+.signup a.login:hover {
+  text-decoration: underline;
+}
+
+div.or {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* Social Buttons */
+.social {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-
-  
-
-  &-title {
-    font-size: 26px;
-    margin: 0;
-    font-weight: 400;
-    color: #55311c;
-  }
-
-  &-desc {
-    margin: 6px 0 30px 0;
-  }
-
-  &-left {
-    padding: 60px 30px 20px;
-    background: #fff;
-    flex: 1.5;
-    opacity: 0;
-  }
-
-  &-button {
-    color: darken(#8c7569, 5%);
-    font-family: "Nunito", sans-serif;
-    font-size: 18px;
-    cursor: pointer;
-    border: 0;
-    outline: 0;
-    padding: 10px 40px;
-    border-radius: 30px;
-    background: rgb(255, 255, 255);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.16);
-    transition: 0.3s;
-    
-    &:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-      background: rgba(#fff, 0.8);
-    }
-  }
-
-
-    .modal-container {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-left {
-      opacity: 1;
-    }
-
-
-  &-buttons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    a {
-      color: rgba(#333, 0.6);
-      font-size: 14px;
-    }
-  }
 }
 
-.sign-up {
-  margin: 60px 0 0;
-  font-size: 14px;
-  text-align: center;
-
-  a {
-    color: #8c7569;
-  }
-}
-
-.input-button {
-    display: flex;
-    justify-content:start;
-  padding: 8px 12px;
-  outline: none;
-  border: 0;
-  color: #fff;
-  border-radius: 4px;
-  background: #8c7569;
-  font-family: "Nunito", sans-serif;
-  transition: 0.3s;
-  cursor: pointer;
-
-  &:hover {
-    background: #55311c;
-  }
-}
-
-.input-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  font-family: "Nunito", sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.7px;
-  color: #8c7569;
-  transition: 0.3s;
-}
-
-.input-block {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 10px 8px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  margin-bottom: 20px;
-
-  input {
-    outline: 0;
-    border: 0;
-    padding: 4px 0 0;
-    font-size: 14px;
-    font-family: "Nunito", sans-serif;
-
-    &::placeholder {
-      color: #ccc;
-      opacity: 1;
-    }
-  }
-
-  &:focus-within {
-    border-color: #8c7569;
-
-    .input-label {
-      color: rgba(#8c7569, 0.8);
-    }
-  }
-}
 button.social-signin {
-    margin-bottom: 20px;
-    width: 220px;
-    height: 36px;
-    border: none;
-    border-radius: 2px;
-    color: #FFF;
-    font-family: 'Roboto', sans-serif;
-    font-weight: 500;
-    transition: 0.2s ease;
-    cursor: pointer;
-  }
-  
-  button.social-signin:hover,
-  button.social-signin:focus {
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-    transition: 0.2s ease;
-  }
-  
-  button.social-signin:active {
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-    transition: 0.2s ease;
-  }
-  
-  button.social-signin.facebook {
-    background: #32508E;
-  }
-  
-  button.social-signin.twitter {
-    background: #55ACEE;
-  }
-  
-  button.social-signin.google {
-    background: #DD4B39;
-  }
-  .or {
-    position: relative;
-    text-align: center;
-    margin-top: 20px;
-    width: 40px;
-    height: auto;
-    background: #DDD;
-    border-radius: 50%;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
-    line-height: 40px;
-  }
-  
-  .right {
-    position: relative;
-    box-sizing: border-box;
-    padding: 40px;
-    width: 300px;
-    background: url('https://goo.gl/YbktSj');
-    background-size: cover;
-    background-position: center;
-    border-radius: 0 2px 2px 0;
-  }
+  width: 20%;
+  padding: 10px;
+  margin: 5px 0;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button.social-signin.facebook {
+  background-color: #3b5998;
+}
+
+button.social-signin.facebook:hover {
+  background-color: #2d4373;
+}
+
+button.social-signin.twitter {
+  background-color: #1da1f2;
+}
+
+button.social-signin.twitter:hover {
+  background-color: #0d8de4;
+}
+
+button.social-signin.google {
+  background-color: #db4437;
+}
+
+button.social-signin.google:hover {
+  background-color: #c33d2e;
+}

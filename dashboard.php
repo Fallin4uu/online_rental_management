@@ -4,7 +4,7 @@ include("connection.php");
 
 // Redirect to login if the session is not set
 if (!isset($_SESSION["username"]) || !isset($_SESSION["email"])) {
-    header("location: login2.html");
+    header("location: login.html");
     exit;
 }
 
@@ -45,7 +45,7 @@ if ($result) {
 
 <nav>
     <div>
-        <a href="index.html">Home</a>
+        <a href="#">Home</a>
         <a href="services.html">Services</a>
         <a href="contact.html">Contact</a>
     </div>

@@ -1,32 +1,31 @@
 <?php
-session_start();  
-    include('connection.php');  
-    $username = $_POST['username_email'];
-    $email = $_POST['username_email'];
-    $password = $_POST['password'];  
-      
-        $username = stripcslashes($username);
-        $email = stripcslashes($email);
-        $password = stripcslashes($password); 
-        $username = mysqli_real_escape_string($con, $username);
-        $email = mysqli_real_escape_string($con, $email);
-        $password = mysqli_real_escape_string($con, $password);  
-      
-        $sql = "select *from login where (email = '$email' OR username='$username') and password = '$password'";
-        $result = mysqli_query($con, $sql);
-        $row = mysqli_fetch_array($result, MYSQLI_BOTH);
-        $count = mysqli_num_rows($result);
+session_start();
+include('connection.php');
+
+// Get form input
+$username_or_email = $_POST['username_email'];
+$password = $_POST['password'];
+
+// Sanitize input
+$username_or_email = mysqli_real_escape_string($con, $username_or_email);
+$password = mysqli_real_escape_string($con, $password);
+
+// Query to fetch user by username or email
+$sql = "SELECT * FROM login WHERE email = ? OR username = ?";
+$stmt = $con->prepare($sql);
+$stmt->bind_param("ss", $username_or_email, $username_or_email);
+$stmt->execute();
+$result = $stmt->get_result();
+$user = $result->fetch_assoc();
+
+// Check if user exists
+    if ($user && password_verify($password, $user['password'])) {
         
-        //echo"<script> console.log($count)</script>";
-          
-        if($count==1){
-            $_SESSION ["username"] = $row["username"];
-            $_SESSION ["email"] = $row["email"];
-            echo "<h1><center> Login successful </center></h1>";
-            echo"Please wait while we redirect you to the dashboard...<meta http-equiv='refresh' content=3;url='dashboard.php'>"; 
-        }  
-        else{  
-            echo "<h1> Login failed! Invalid email or password.</h1>";
-            echo"Please <a href='login2.html'>login</a> again.";  
-        }
-?>
+        // session_start();
+        $_SESSION['username'] = $user['username'];
+        $_SESSION['email'] = $user['email'];
+        echo "<h1><center> Login successful </center></h1>";
+        echo"Please wait while we redirect you to the dashboard...<meta http-equiv='refresh' content=3;url='dashboard.php'>";
+    } else {
+        $error_message = "Failed to login. Please check your username or password.";
+    }
