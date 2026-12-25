@@ -11,11 +11,13 @@ body, html {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
+  min-height: 100vh;
 }
 
 .loginbox {
   width: 400px;
+    max-width: 100%;
+    box-sizing: border-box;
   padding: 30px;
   background: white;
   border-radius: 10px;
@@ -103,52 +105,4 @@ input[type="text"]:focus, input[type="password"]:focus {
 
 .signup a:hover {
   text-decoration: underline;
-}
-
-div.or {
-  margin: 30px 0;
-  font-size: 14px;
-  color: #666;
-}
-
-.social {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-button.social-signin {
-  width: 100%;
-  padding: 10px;
-  margin: 5px 0;
-  font-size: 14px;
-  border: none;
-  border-radius: 5px;
-  color: white;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-button.social-signin.facebook {
-  background-color: #3b5998;
-}
-
-button.social-signin.facebook:hover {
-  background-color: #2d4373;
-}
-
-button.social-signin.twitter {
-  background-color: #1da1f2;
-}
-
-button.social-signin.twitter:hover {
-  background-color: #0d8de4;
-}
-
-button.social-signin.google {
-  background-color: #db4437;
-}
-
-button.social-signin.google:hover {
-  background-color: #c33d2e;
 }

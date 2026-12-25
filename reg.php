@@ -1,46 +1,29 @@
 <?php
 include 'connection.php';
 
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $username = $_POST['username'];
-    $firstname = $_POST['firstname'];
-    $lastname = $_POST['lastname'];
-    $email = $_POST['email'];
-    $password = $_POST['password'];
-    $password2 = $_POST['password2'];
-    $hashed_password = password_hash($password, PASSWORD_BCRYPT);
-    $hashed_password2 = password_hash($password2, PASSWORD_BCRYPT);
-
-
-    
-    $checkEmailStmt = $con->prepare("SELECT email FROM login WHERE email = ?");
-    $checkEmailStmt->bind_param("s", $email);
-    $checkEmailStmt->execute();
-    $checkEmailStmt->store_result();
-
-    if ($checkEmailStmt->num_rows > 0) {
-        echo "<h1><center>Error: Email already exists</center></h1>";
-        echo "Please<a href='login.html'>Register</a> again.";
-    } else {
-        
-        $stmt = $con->prepare("INSERT INTO login (username, firstname, lastname, email, password, password2) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("ssssss", $username, $firstname, $lastname, $email, $hashed_password, $hashed_password2);
-
-        if ($stmt->execute()) {
-            echo "<h1><center>Account created successfully</center></h1>";
-            echo"Thanks for signing up, $username! You can now log in using your email and password.";
-            echo "You can will be redirected to the login page in 3 seconnds";
-            header("refresh:3; url=login.html");
-
-        } else {
-            echo"Error: ". $stmt->error;
-        }
-
-        $stmt->close();
-    }
-
-    $checkEmailStmt->close();
-    $con->close();
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    redirect('signup.html');
 }
-?>
+
+$username = post('username');
+$email = post('email');
+$password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+
+if (!preg_match('/^\w{3,50}$/', $username)) {
+    redirect('signup.html?status=username');
+}
+if (post('firstname') === '' || mb_strlen(post('firstname')) > 100 || mb_strlen(post('lastname')) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
+    redirect('signup.html?status=missing');
+}
+if (strlen($password) < 8) {
+    redirect('signup.html?status=short');
+}
+if ($password !== ($_POST['password2'] ?? '')) {
+    redirect('signup.html?status=mismatch');
+}
+if (query('SELECT id FROM login WHERE email = ? OR username = ?', [$email, $username])) {
+    redirect('signup.html?status=exists');
+}
+
+query('INSERT INTO login (username, firstname, lastname, email, password) VALUES (?, ?, ?, ?, ?)', [$username, post('firstname'), post('lastname'), $email, password_hash($password, PASSWORD_DEFAULT)]);
+redirect('login.html?status=registered');

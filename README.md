@@ -1,4 +1,20 @@
-#Project Title: Online Rental Management System
+# Project Title: Online Rental Management System
+
+## Run it
+
+1. Install [XAMPP](https://www.apachefriends.org) with PHP 8.2 or newer and start Apache and MySQL.
+2. Copy this folder into `C:\xampp\htdocs\`.
+3. Open http://localhost/phpmyadmin, choose Import and import `database.sql`. It creates the `rental_db` database with demo data. An older `logindb` database is not touched.
+4. Open http://localhost/online_rental_management/.
+
+Demo accounts, all with the password `password123`: `admin`, `owner` and `renter`. Delete them before putting the site online.
+
+Emails are off until you set the environment variable `MAIL_FROM` to a sender address and configure mail in `php.ini`. Booking requests and answers always appear on the Rentals page. To use another database server, set `DB_HOST`, `DB_USER`, `DB_PASSWORD` and `DB_NAME`.
+
+GitHub Pages can show only the HTML pages. Login, search and bookings need a PHP server.
+
+## Project report
+
 Introduction
 This project report shows the development of an Online Rental Management System, a web application designed to help the renting process for different items like properties, cars, bikes etc. The system enables owners to list their items and prospective renters to search, view and book rentals seamlessly. The platform is built using HTML, CSS, JavaScript, PHP, and SQL, hosted locally using XAMPP server.
 Objectives
@@ -30,11 +46,15 @@ Features
 Database Design
 The database is designed with the following primary tables:
 1.	login
-	Columns: id, username, firstname, lastname, email, password, pasword2.
+	Columns: id, username, firstname, lastname, email, password, role.
 2.	listings 
-	Columns: id, username, title, description, img_url, price, time.
+	Columns: id, username, title, category, location, description, price, price_per, status, time.
 3.	Img_multiple
-	Columns: id, username, img_url.
+	Columns: id, listing_id, username, img_url.
+4.	bookings
+	Columns: id, listing_id, username, start_date, end_date, total, note, status, time.
+5.	messages and subscribers
+	Messages from the contact form and newsletter addresses.
 Implementation
 Frontend
 •	HTML: Used for structuring the web pages.
@@ -61,7 +81,6 @@ Future Enhancements
 1.	Integration with payment gateways for online rent payments.
 2.	Adding reviews and ratings for properties.
 3.	Implementing a mobile app for better accessibility.
-4.	Adding update user profile and many more important pages.
-5.	Further add owner-renter communication method.
+4.	Further add owner-renter communication method.
 Conclusion
 The Online Rental Management System successfully helps with the rental process making it easier for owners and renters to connect. By making a combination of modern web technologies and a database system, the platform provides a reliable and efficient solution for rental management.

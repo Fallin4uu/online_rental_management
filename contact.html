@@ -3,50 +3,40 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="contact.css">
-    <title>Contact</title>
+    <title>Contact Us - Rental NUB</title>
+    <link rel="stylesheet" type="text/css" href="app.css">
 </head>
 <body>
+
 <header>
-    <h1>Welcome to Rental Services</h1>
-    <p>Your one-stop solution for all rental needs.</p>
+    <h1>Contact Us</h1>
 </header>
 
 <nav>
-    <div>
-        <a href="home.html">Home</a>
-        <a href="service.html">Services</a>
-        <a href="about.html">About Us</a>
-        <a href="contact.html">Contact</a>
-    </div>
-    <a href="login2.html" class="login">Login / Register</a>
+    <a href="home.html">Home</a>
+    <a href="browse.php">Browse</a>
+    <a href="service.html">Services</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="login.html">Login / Register</a>
 </nav>
-<section id="contact">
-    <h2>Contact Us</h2>
-    <p>Have questions or need assistance? Reach out to us:</p>
-    <ul>
-        <li>Email: support@rentalservices.com</li>
-        <li>Phone: +1 234 567 890</li>
-        <li>Address: 123 Rental St, Cityville, Country</li>
-    </ul>
-    <p>We look forward to helping you!</p>
-</section>
-<section id="map" style="padding: 40px; text-align: center;">
-    <h2>Find Us Here</h2>
-    <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.8354345099656!2d-122.42067968468263!3d37.774929279759894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d9482bdb%3A0x77057adfa4e4e5da!2sSan%20Francisco%2C%20CA%2C%20USA!5e0!3m2!1sen!2sin!4v1601491648904!5m2!1sen!2sin"
-        width="90%" max-width="800px" height="450" style="border: 0;" allowfullscreen="" loading="lazy">
-    </iframe>
-</section>
-<div class="chat-widget">Chat with Us</div>
 
-    <footer>
-        <p>&copy; 2025 Rental Services. All rights reserved.</p>
-        <p><a href="#" style="color: #ffc107; text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: #ffc107; text-decoration: none;">Terms of Service</a></p>
-        <h3>Connect with Us</h3>
-        <a href="#" style="margin: 0 10px;"><img src="facebook-icon.png" alt="Facebook" width="40"></a>
-        <a href="#" style="margin: 0 10px;"><img src="twitter-icon.png" alt="Twitter" width="40"></a>
-        <a href="#" style="margin: 0 10px;"><img src="instagram-icon.png" alt="Instagram" width="40"></a>
-    </footer>
+<main class="container">
+    <p>Have questions or need assistance? Send us a message:</p>
+    <form action="sendmessage.php" method="POST" class="form">
+        <label>Name <input type="text" name="name" maxlength="100" required></label>
+        <label>Email <input type="email" name="email" maxlength="100" required></label>
+        <label>Message <textarea name="message" rows="5" maxlength="5000" required></textarea></label>
+        <button>Send Message</button>
+    </form>
+    <h2>Find Us Here</h2>
+    <iframe title="Map" src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d912.2846191341105!2d90.42398603027436!3d23.84921600073949!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c671012602eb%3A0x27761cc8da96b3b7!2sNorthern%20University%20Bangladesh%2C%20Permanent%20Campus!5e0!3m2!1sen!2sbd!4v1737818886960!5m2!1sen!2sbd" style="border: 0; width: 100%; height: 350px;" allowfullscreen loading="lazy"></iframe>
+</main>
+
+<footer>
+    <p>&copy; 2025 Rental NUB. <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="faq.html">FAQ</a></p>
+</footer>
+<script src="form-status.js"></script>
 </body>
 </html>

@@ -15,22 +15,17 @@
     <div id="regbox">
         <div class="signup">
           <h1>Sign up</h1>
-          <input type="text" name="username" placeholder="Username" />
-          <input type="text" name="firstname" placeholder="First Name" />
-          <input type="text" name="lastname" placeholder="Last Name" />
-          <input type="text" name="email" placeholder="E-mail" />
-          <input type="password" name="password" placeholder="Password" />
-          <input type="password" name="password2" placeholder="Retype password" />
-          <button class="signup" href="dashboard.php">Sign Me Up</button></br></br>
+          <input type="text" name="username" placeholder="Username" aria-label="Username" pattern="\w{3,50}" title="3 to 50 letters, numbers or underscores" required />
+          <input type="text" name="firstname" placeholder="First Name" aria-label="First Name" maxlength="100" required />
+          <input type="text" name="lastname" placeholder="Last Name" aria-label="Last Name" maxlength="100" />
+          <input type="email" name="email" placeholder="E-mail" aria-label="E-mail" maxlength="100" required />
+          <input type="password" name="password" placeholder="Password" aria-label="Password" minlength="8" autocomplete="new-password" required />
+          <input type="password" name="password2" placeholder="Retype password" aria-label="Retype password" minlength="8" autocomplete="new-password" required />
+          <button class="signup">Sign Me Up</button><br><br>
           <a class="login" href="login.html">Login Instead?</a>
         </div>
     </div>
     </form>
-    <div class="or">OR</div>
-    <div class="social">
-        <button class="social-signin facebook">Sign in using Facebook</button>
-        <button class="social-signin twitter">Sign in using Twitter</button>
-        <button class="social-signin google">Sign in using Google+</button>
-      </div>
+    <script src="form-status.js"></script>
 </body>
 </html>
