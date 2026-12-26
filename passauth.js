@@ -1,20 +1,8 @@
-function validation()  
-            {  
-                var id=document.form1.email.value;  
-                var ps=document.form1.password.value;  
-                if(id.length=="" && ps.length=="") {  
-                    alert("Email and Password fields are empty");  
-                    return false;  
-                }  
-                else  
-                {  
-                    if(id.length=="") {  
-                        alert("Enter email!");  
-                        return false;  
-                    }   
-                    if (ps.length=="") {  
-                    alert("Enter Password!");  
-                    return false;  
-                    }  
-                }                             
-            }
+function validation() {
+  const { username_email, password } = document.form1;
+  if (username_email.value.trim() === "" || password.value === "") {
+    alert("Enter your username or email, and your password!");
+    return false;
+  }
+  return true;
+}

@@ -6,7 +6,8 @@
     <meta name="description" content="Find the best rental services for properties, vehicles and equipment. Hassle-free rentals at your fingertips.">
     <title>Rental NUB</title>
     <link rel="stylesheet" type="text/css" href="home.css">
-    <script src="home.js"></script>
+    <script src="home.js" defer></script>
+    <script src="form-status.js" defer></script>
 
 </head>
 <body>
@@ -17,7 +18,8 @@
     <nav>
         <div>
             <ul class="headlist">
-                <li><a href="#" class="head">Home</a></li>
+                <li><a href="home.html" class="head">Home</a></li>
+                <li><a href="browse.php" class="head">Browse</a></li>
                 <li><a href="about.html" class="head">About</a></li>
                 <li><a href="service.html" class="head">Service</a></li>
                 <li><a href="terms.html" class="head">Terms and Conditions</a></li>
@@ -31,30 +33,30 @@
         <p>Explore a wide range of rental options from vehicles to apartments to bike and much more.</p>
     </div>
 
-    <div class="searchbar">
-        <input type="text" placeholder="What are you looking for?">
-        <select>
+    <form class="searchbar" action="browse.php" method="GET">
+        <input type="text" name="q" aria-label="Search" placeholder="What are you looking for?">
+        <select name="category" aria-label="Category">
             <option value="all">All Categories</option>
             <option value="property">Property</option>
             <option value="vehicle">Vehicle</option>
             <option value="equipment">Equipment</option>
         </select>
         <button>Search</button>
-    </div>
+    </form>
     <section id="services" class="services">
         <div class="service">
-            <img src="property-rental.jpg" alt="Property Rental">
-            <h3>Property Rentals</h3>
+            <img src="images/property.svg" alt="Property Rental">
+            <h3><a href="browse.php?category=property">Property Rentals</a></h3>
             <p>Find apartments, houses, and office spaces for rent.</p>
         </div>
         <div class="service">
-            <img src="car-rental.jpg" alt="Vehicle Rental">
-            <h3>Vehicle Rentals</h3>
+            <img src="images/vehicle.svg" alt="Vehicle Rental">
+            <h3><a href="browse.php?category=vehicle">Vehicle Rentals</a></h3>
             <p>Choose from cars, bikes, and vans for your travels.</p>
         </div>
         <div class="service">
-            <img src="equipment-rental.jpg" alt="Equipment Rental">
-            <h3>Equipment Rentals</h3>
+            <img src="images/equipment.svg" alt="Equipment Rental">
+            <h3><a href="browse.php?category=equipment">Equipment Rentals</a></h3>
             <p>Rent tools and equipment for any job or project.</p>
         </div>
     </section>
@@ -77,18 +79,18 @@
     <section class="newsletter">
         <h2>Subscribe to Our Newsletter</h2>
         <p>Stay updated with the latest rental deals and offers.</p>
-        <form onsubmit="">
-            <input type="email" placeholder="Enter your email">
+        <form action="subscribe.php" method="POST">
+            <input type="email" name="email" required aria-label="Email" placeholder="Enter your email">
             <button>Subscribe</button>
         </form>
     </section>
     <section id="map" style="padding: 40px; text-align: center;">
         <h2>Find Us Here</h2>
         <iframe 
-        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d912.2846191341105!2d90.42398603027436!3d23.84921600073949!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c671012602eb%3A0x27761cc8da96b3b7!2sNorthern%20University%20Bangladesh%2C%20Permanent%20Campus!5e0!3m2!1sen!2sbd!4v1737818886960!5m2!1sen!2sbd" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d912.2846191341105!2d90.42398603027436!3d23.84921600073949!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c671012602eb%3A0x27761cc8da96b3b7!2sNorthern%20University%20Bangladesh%2C%20Permanent%20Campus!5e0!3m2!1sen!2sbd!4v1737818886960!5m2!1sen!2sbd" title="Map" width="400" height="300" style="border:0; max-width: 100%;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
         </iframe>
     </section>
-    <div class="chat">Chat with Us</div>
+    <a class="chat" href="contact.html">Contact Us</a>
     <footer class="footer">
         <div class="container">
           <div class="footerdetail">
@@ -96,9 +98,9 @@
                 <h2 class="footerhead">Rental NUB</h2>
                 <p>Rent anything and everything.</p>
                 <ul class="footerlist">
-                  <li class="footericon"><a href="https://x.com"><span class="xicon"></span></a></li>
-                  <li class="footericon"><a href="https://facebook.com"><span class="fbicon"></span></a></li>
-                  <li class="footericon"><a href="https://instagram.com"><span class="instaicon"></span></a></li>
+                  <li class="footericon"><a href="https://x.com">X</a></li>
+                  <li class="footericon"><a href="https://facebook.com">Facebook</a></li>
+                  <li class="footericon"><a href="https://instagram.com">Instagram</a></li>
                 </ul>
               </div>
               <div class="col2">
@@ -122,10 +124,9 @@
               <div class="col4">
                   <h2 class="footerhead2">Have a Question?</h2>
                   <div class="col_con">
-                    <ul>
-                      <li><span class="iconmap"></span><span class="text">203 Fake St. Mountain View, San Francisco, California, USA</span></li>
-                      <li><a href="#"><span class="iconph"></span><span class="text">+2 392 3929 210</span></a></li>
-                      <li><a href="mailto:arkaraf99@gmail.com"><span class="iconem"></span><span class="text">info@yourdomain.com</span></a></li>
+                    <ul class="footerlist">
+                      <li>Northern University Bangladesh, Permanent Campus</li>
+                      <li><a href="contact.html" class="ft">Send us a message</a></li>
                     </ul>
                   </div>
               </div>

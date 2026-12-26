@@ -261,3 +261,26 @@ nav {
   font-size: 14px;
   color: #aaa;
 }
+
+.service h3 a {
+    color: inherit;
+}
+
+a.chat {
+    text-decoration: none;
+}
+
+@media (max-width: 800px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .headlist,
+    .services,
+    .searchbar,
+    .newsletter form {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

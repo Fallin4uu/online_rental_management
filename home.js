@@ -1,13 +1,9 @@
-document.querySelector("form").addEventListener("submit", function (e) {
+// Smooth scrolling for links to a part of this page
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", (e) => {
+    const target = anchor.hash && document.querySelector(anchor.hash);
+    if (!target) return;
     e.preventDefault();
-    alert("Thank you for subscribing!");
+    target.scrollIntoView({ behavior: "smooth" });
   });
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function (e) {
-      e.preventDefault();
-      document.querySelector(this.getAttribute("href")).scrollIntoView({
-        behavior: "smooth",
-      });
-    });
-  });
-  
+});
